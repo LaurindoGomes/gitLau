@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Botão Amarelo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .btn-amarelo {
+      background-color: #facc15;
+      color: #1e293b;
+      border: 2px solid #eab308;
+      border-radius: 10px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(234, 179, 8, 0.25);
+      transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-amarelo:hover {
+      background-color: #fde047;
+      box-shadow: 0 6px 14px rgba(234, 179, 8, 0.35);
+    }
+
+    .btn-amarelo:active {
+      background-color: #eab308;
+      transform: translateY(1px);
+      box-shadow: 0 2px 6px rgba(234, 179, 8, 0.25);
+    }
+
+    .btn-amarelo:focus-visible {
+      outline: 3px solid #ca8a04;
+      outline-offset: 3px;
+    }
+
+    .feedback {
+      font-size: 0.95rem;
+      color: #475569;
+      min-height: 1.4em;
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="btn-amarelo" id="btnAmarelo">
+    Clique aqui
+  </button>
+  <p class="feedback" id="feedback" aria-live="polite"></p>
+
+  <script>
+    const botao = document.getElementById("btnAmarelo");
+    const feedback = document.getElementById("feedback");
+    let cliques = 0;
+
+    botao.addEventListener("click", () => {
+      cliques += 1;
+      feedback.textContent = `Botão clicado ${cliques} ${cliques === 1 ? "vez" : "vezes"}.`;
+    });
+  </script>
+</body>
+</html>
